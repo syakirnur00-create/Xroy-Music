@@ -20,6 +20,10 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,40 +35,40 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-data class XroyDraftItem(
+data class XroyDraftTrack(
     val title: String,
-    val artistOrSubtitle: String
+    val artist: String
 )
 
 @Composable
 fun XroyHomeDraft(
     onOpenProfile: () -> Unit,
-    onPlayItem: (XroyDraftItem) -> Unit
+    onPlayTrack: (XroyDraftTrack) -> Unit
 ) {
     val sections = listOf(
         "Featured Tracks" to listOf(
-            XroyDraftItem("Midnight Signal", "Xroy Studio"),
-            XroyDraftItem("Glass Horizon", "Kuro Wave")
+            XroyDraftTrack("Midnight Signal", "Xroy Studio"),
+            XroyDraftTrack("Glass Horizon", "Kuro Wave")
         ),
         "Playlists" to listOf(
-            XroyDraftItem("Monochrome Night", "Curated Mix"),
-            XroyDraftItem("Quiet Slate", "Focus Set")
+            XroyDraftTrack("Monochrome Night", "Curated Mix"),
+            XroyDraftTrack("Quiet Slate", "Focus Set")
         ),
         "Popular Songs" to listOf(
-            XroyDraftItem("Silver Echo", "Nora Lin"),
-            XroyDraftItem("Zero Gravity", "Ash & Co")
+            XroyDraftTrack("Silver Echo", "Nora Lin"),
+            XroyDraftTrack("Zero Gravity", "Ash & Co")
         ),
         "Trending Songs" to listOf(
-            XroyDraftItem("Neon Shadow", "Vex"),
-            XroyDraftItem("Static Pulse", "Rift")
+            XroyDraftTrack("Neon Shadow", "Vex"),
+            XroyDraftTrack("Static Pulse", "Rift")
         ),
         "Recommended Music" to listOf(
-            XroyDraftItem("Afterhours Drift", "Mina"),
-            XroyDraftItem("Cobalt Mist", "Sol")
+            XroyDraftTrack("Afterhours Drift", "Mina"),
+            XroyDraftTrack("Cobalt Mist", "Sol")
         ),
         "Recently Played" to listOf(
-            XroyDraftItem("Late Drive", "Xroy Studio"),
-            XroyDraftItem("Soft Grain", "Kuro Wave")
+            XroyDraftTrack("Late Drive", "Xroy Studio"),
+            XroyDraftTrack("Soft Grain", "Kuro Wave")
         )
     )
 
@@ -108,11 +112,11 @@ fun XroyHomeDraft(
                         .clickable { onOpenProfile() }
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Text(
-                            text = "P",
-                            color = Color(0xFFFFFFFF),
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.Medium
+                        Icon(
+                            imageVector = Icons.Outlined.Person,
+                            contentDescription = "Profile",
+                            tint = Color(0xFFFFFFFF),
+                            modifier = Modifier.size(18.dp)
                         )
                     }
                 }
@@ -120,7 +124,7 @@ fun XroyHomeDraft(
             Spacer(modifier = Modifier.height(12.dp))
         }
 
-        items(sections) { (sectionTitle, itemsList) ->
+        items(sections) { (sectionTitle, tracks) ->
             Column(modifier = Modifier.padding(bottom = 24.dp)) {
                 Text(
                     text = sectionTitle,
@@ -134,14 +138,14 @@ fun XroyHomeDraft(
                     contentPadding = PaddingValues(horizontal = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    items(itemsList) { item ->
+                    items(tracks) { track ->
                         Surface(
                             shape = RoundedCornerShape(18.dp),
                             color = Color(0xFF121212),
                             border = BorderStroke(1.dp, Color(0x26FFFFFF)),
                             modifier = Modifier
                                 .width(156.dp)
-                                .clickable { onPlayItem(item) }
+                                .clickable { onPlayTrack(track) }
                         ) {
                             Column(modifier = Modifier.padding(12.dp)) {
                                 Box(
@@ -158,16 +162,17 @@ fun XroyHomeDraft(
                                             .size(32.dp)
                                             .background(Color(0xFFFFFFFF), CircleShape)
                                     ) {
-                                        Text(
-                                            text = "▶",
-                                            color = Color(0xFF000000),
-                                            fontSize = 11.sp
+                                        Icon(
+                                            imageVector = Icons.Rounded.PlayArrow,
+                                            contentDescription = "Play",
+                                            tint = Color(0xFF000000),
+                                            modifier = Modifier.size(18.dp)
                                         )
                                     }
                                 }
                                 Spacer(modifier = Modifier.height(10.dp))
                                 Text(
-                                    text = item.title,
+                                    text = track.title,
                                     color = Color(0xFFFFFFFF),
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.Medium,
@@ -175,7 +180,7 @@ fun XroyHomeDraft(
                                     overflow = TextOverflow.Ellipsis
                                 )
                                 Text(
-                                    text = item.artistOrSubtitle,
+                                    text = track.artist,
                                     color = Color(0xFF808080),
                                     fontSize = 12.sp,
                                     maxLines = 1,
