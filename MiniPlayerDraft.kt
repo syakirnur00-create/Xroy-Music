@@ -15,6 +15,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.SkipNext
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -53,7 +59,7 @@ fun XroyMiniPlayerDraft(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 10.dp)
+                    .padding(start = 12.dp, end = 6.dp, top = 10.dp, bottom = 10.dp)
             ) {
                 Box(
                     modifier = Modifier
@@ -79,26 +85,25 @@ fun XroyMiniPlayerDraft(
                     )
                 }
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(2.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        text = if (isPlaying) "❚❚" else "▶",
-                        color = Color(0xFFFFFFFF),
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier
-                            .clickable { onTogglePlayPause() }
-                            .padding(horizontal = 6.dp, vertical = 4.dp)
-                    )
-                    Text(
-                        text = "⏭",
-                        color = Color(0xFFFFFFFF),
-                        fontSize = 15.sp,
-                        modifier = Modifier
-                            .clickable { onNextTrack() }
-                            .padding(horizontal = 4.dp, vertical = 4.dp)
-                    )
+                    IconButton(onClick = onTogglePlayPause) {
+                        Icon(
+                            imageVector = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                            contentDescription = if (isPlaying) "Pause" else "Play",
+                            tint = Color(0xFFFFFFFF),
+                            modifier = Modifier.size(22.dp)
+                        )
+                    }
+                    IconButton(onClick = onNextTrack) {
+                        Icon(
+                            imageVector = Icons.Rounded.SkipNext,
+                            contentDescription = "Next",
+                            tint = Color(0xFFFFFFFF),
+                            modifier = Modifier.size(22.dp)
+                        )
+                    }
                 }
             }
 
